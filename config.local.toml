@@ -1,0 +1,31 @@
+addr = "0.0.0.0:8080"
+hello_wav = "hello.wav"
+
+[asr]
+platform = "openai"
+url = "http://localhost:9092/v1/audio/transcriptions"
+api_key = "NONE"
+model = "whisper"
+lang = "en"
+prompt = "Hello\n(noise)\n(silence)\n"
+
+[llm]
+platform = "openai_chat"
+url = "http://localhost:11434/v1/chat/completions"
+api_key = "NONE"
+model = "qwen3.5:9b-q4_K_M"
+history = 20
+
+[[llm.sys_prompts]]
+role = "system"
+content = """
+You are a helpful, concise voice assistant. Keep answers short —
+one or two sentences unless more is clearly needed.
+"""
+
+[tts]
+platform = "openai"
+url = "http://localhost:9094/v1/audio/speech"
+api_key = "NONE"
+model = "piper"
+voice = "en_US-ryan-high"
