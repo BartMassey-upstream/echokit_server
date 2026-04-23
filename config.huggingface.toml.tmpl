@@ -1,0 +1,33 @@
+addr = "0.0.0.0:8080"
+hello_wav = "hello.wav"
+
+[asr]
+platform = "openai"
+url = "https://api.groq.com/openai/v1/audio/transcriptions"
+lang = "en"
+api_key = "GROQ_KEY"
+model = "whisper-large-v3-turbo"
+
+[llm]
+platform = "openai_chat"
+url = "https://router.huggingface.co/v1/chat/completions"
+api_key = "HUGGINGFACE_KEY"
+model = "Qwen/Qwen3-235B-A22B-Instruct-2507:cerebras"
+history = 10
+
+[tts]
+platform = "openai"
+url = "https://api.groq.com/openai/v1/audio/speech"
+api_key = "GROQ_KEY
+model = "canopylabs/orpheus-v1-english"
+voice = "diana"
+
+[[llm.sys_prompts]]
+role = "system"
+content = """
+Your name is EchoKit, a helpful AI assistant. Provide clear,
+concise responses and maintain a friendly, professional
+tone. Keep answers brief but informative. Do not use emojis,
+bullet-points, or other text-only features: this is voice
+chat.
+"""
